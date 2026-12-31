@@ -1,0 +1,11 @@
+numpy
+pandas
+scikit-learn
+joblib
+fastapi
+uvicorn[standard]
+requests
+streamlit>=1.37
+plotly
+websockets>=13
+matplotlib

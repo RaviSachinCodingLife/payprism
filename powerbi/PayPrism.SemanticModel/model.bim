@@ -1,0 +1,139 @@
+{
+ "compatibilityLevel": 1567,
+ "model": {
+  "culture": "en-US",
+  "defaultPowerBIDataSourceVersion": "powerBI_V3",
+  "tables": [
+   {
+    "name": "scored",
+    "columns": [
+     {
+      "name": "TransactionAmt",
+      "dataType": "double",
+      "sourceColumn": "TransactionAmt",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "hour",
+      "dataType": "int64",
+      "sourceColumn": "hour",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "isFraud",
+      "dataType": "int64",
+      "sourceColumn": "isFraud",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "alert",
+      "dataType": "boolean",
+      "sourceColumn": "alert",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "risk",
+      "dataType": "double",
+      "sourceColumn": "risk",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "lr_risk",
+      "dataType": "double",
+      "sourceColumn": "lr_risk",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "nn_risk",
+      "dataType": "double",
+      "sourceColumn": "nn_risk",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "C1",
+      "dataType": "double",
+      "sourceColumn": "C1",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "D1",
+      "dataType": "double",
+      "sourceColumn": "D1",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "dist1",
+      "dataType": "double",
+      "sourceColumn": "dist1",
+      "summarizeBy": "none"
+     }
+    ],
+    "measures": [
+     {
+      "name": "Payments",
+      "expression": "COUNTROWS(scored)"
+     },
+     {
+      "name": "Alerts",
+      "expression": "CALCULATE([Payments], scored[alert] = TRUE())"
+     },
+     {
+      "name": "Fraud Cases",
+      "expression": "SUM(scored[isFraud])"
+     },
+     {
+      "name": "Fraud Rate",
+      "expression": "DIVIDE([Fraud Cases], [Payments])",
+      "formatString": "0.0%"
+     },
+     {
+      "name": "Caught",
+      "expression": "CALCULATE([Fraud Cases], scored[alert] = TRUE())"
+     },
+     {
+      "name": "Recall",
+      "expression": "DIVIDE([Caught], [Fraud Cases])",
+      "formatString": "0.0%"
+     },
+     {
+      "name": "Precision",
+      "expression": "DIVIDE([Caught], [Alerts])",
+      "formatString": "0.0%"
+     },
+     {
+      "name": "Average Risk",
+      "expression": "AVERAGE(scored[risk])",
+      "formatString": "0.0%"
+     },
+     {
+      "name": "Amount Flagged",
+      "expression": "CALCULATE(SUM(scored[TransactionAmt]), scored[alert] = TRUE())"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "scored",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        " Source = Csv.Document(File.Contents(DataFolder & \"scored.csv\"), [Delimiter=\",\", Encoding=65001]),",
+        " Head = Table.PromoteHeaders(Source),",
+        " Typed = Table.TransformColumnTypes(Head, {{\"TransactionAmt\", type number}, {\"hour\", Int64.Type}, {\"isFraud\", Int64.Type}, {\"alert\", type logical}, {\"risk\", type number}, {\"lr_risk\", type number}, {\"nn_risk\", type number}, {\"C1\", type number}, {\"D1\", type number}, {\"dist1\", type number}}, \"en-US\")",
+        "in Typed"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "expressions": [
+   {
+    "name": "DataFolder",
+    "kind": "m",
+    "expression": "\"C:\\payprism\\powerbi\\\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+   }
+  ]
+ }
+}

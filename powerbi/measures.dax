@@ -1,0 +1,8 @@
+Payments = COUNTROWS(scored)
+Alerts = CALCULATE([Payments], scored[alert] = TRUE())
+Fraud Cases = SUM(scored[isFraud])
+Fraud Rate = DIVIDE([Fraud Cases], [Payments])
+Caught = CALCULATE([Fraud Cases], scored[alert] = TRUE())
+Recall = DIVIDE([Caught], [Fraud Cases])
+Precision = DIVIDE([Caught], [Alerts])
+Amount Flagged = CALCULATE(SUM(scored[TransactionAmt]), scored[alert] = TRUE())

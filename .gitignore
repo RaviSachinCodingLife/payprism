@@ -1,0 +1,5 @@
+data/*.csv
+artifacts/
+venv/
+__pycache__/
+.env

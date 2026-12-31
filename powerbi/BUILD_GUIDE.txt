@@ -1,0 +1,7 @@
+Build the report in Power BI Desktop
+1. Get data > Text/CSV > scored.csv. Keep the table name "scored". Set alert to True/False.
+2. View > Themes > Browse for themes > theme.json
+3. Add each line of measures.dax as a New measure.
+Page 1 Overview: cards Payments, Alerts, Fraud Rate, Amount Flagged; line chart Fraud Rate by hour.
+Page 2 Alerts: table of alert rows sorted by risk; slicer on hour.
+Page 3 Model: cards Precision, Recall; matrix isFraud x alert.

@@ -1,0 +1,136 @@
+{
+ "config": "{\"version\": \"5.43\"}",
+ "layoutOptimization": 0,
+ "sections": [
+  {
+   "name": "page1",
+   "displayName": "Overview",
+   "displayOption": 1,
+   "width": 1280,
+   "height": 720,
+   "config": "{}",
+   "filters": "[]",
+   "visualContainers": [
+    {
+     "x": 20,
+     "y": 20,
+     "z": 0,
+     "width": 295,
+     "height": 140,
+     "config": "{\"name\": \"p1c0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 20, \"z\": 0, \"width\": 295, \"height\": 140}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"scored.Payments\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"scored\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Payments\"}, \"Name\": \"scored.Payments\"}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 335,
+     "y": 20,
+     "z": 0,
+     "width": 295,
+     "height": 140,
+     "config": "{\"name\": \"p1c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 335, \"y\": 20, \"z\": 0, \"width\": 295, \"height\": 140}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"scored.Alerts\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"scored\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Alerts\"}, \"Name\": \"scored.Alerts\"}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 650,
+     "y": 20,
+     "z": 0,
+     "width": 295,
+     "height": 140,
+     "config": "{\"name\": \"p1c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 20, \"z\": 0, \"width\": 295, \"height\": 140}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"scored.Fraud Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"scored\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Fraud Rate\"}, \"Name\": \"scored.Fraud Rate\"}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 965,
+     "y": 20,
+     "z": 0,
+     "width": 295,
+     "height": 140,
+     "config": "{\"name\": \"p1c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 965, \"y\": 20, \"z\": 0, \"width\": 295, \"height\": 140}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"scored.Amount Flagged\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"scored\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Amount Flagged\"}, \"Name\": \"scored.Amount Flagged\"}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 180,
+     "z": 0,
+     "width": 610,
+     "height": 520,
+     "config": "{\"name\": \"p1g0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 180, \"z\": 0, \"width\": 610, \"height\": 520}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"scored.hour\"}], \"Y\": [{\"queryRef\": \"scored.Fraud Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"scored\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"hour\"}, \"Name\": \"scored.hour\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Fraud Rate\"}, \"Name\": \"scored.Fraud Rate\"}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 650,
+     "y": 180,
+     "z": 0,
+     "width": 610,
+     "height": 520,
+     "config": "{\"name\": \"p1g1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 180, \"z\": 0, \"width\": 610, \"height\": 520}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"scored.hour\"}], \"Y\": [{\"queryRef\": \"scored.Average Risk\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"scored\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"hour\"}, \"Name\": \"scored.hour\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Average Risk\"}, \"Name\": \"scored.Average Risk\"}]}}}",
+     "filters": "[]"
+    }
+   ]
+  },
+  {
+   "name": "page2",
+   "displayName": "Alerts",
+   "displayOption": 1,
+   "width": 1280,
+   "height": 720,
+   "config": "{}",
+   "filters": "[]",
+   "visualContainers": [
+    {
+     "x": 20,
+     "y": 20,
+     "z": 0,
+     "width": 295,
+     "height": 140,
+     "config": "{\"name\": \"p2c0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 20, \"z\": 0, \"width\": 295, \"height\": 140}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"scored.Alerts\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"scored\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Alerts\"}, \"Name\": \"scored.Alerts\"}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 335,
+     "y": 20,
+     "z": 0,
+     "width": 295,
+     "height": 140,
+     "config": "{\"name\": \"p2c1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 335, \"y\": 20, \"z\": 0, \"width\": 295, \"height\": 140}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"scored.Caught\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"scored\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Caught\"}, \"Name\": \"scored.Caught\"}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 650,
+     "y": 20,
+     "z": 0,
+     "width": 295,
+     "height": 140,
+     "config": "{\"name\": \"p2c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 20, \"z\": 0, \"width\": 295, \"height\": 140}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"scored.Precision\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"scored\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Precision\"}, \"Name\": \"scored.Precision\"}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 965,
+     "y": 20,
+     "z": 0,
+     "width": 295,
+     "height": 140,
+     "config": "{\"name\": \"p2c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 965, \"y\": 20, \"z\": 0, \"width\": 295, \"height\": 140}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"scored.Recall\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"scored\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Recall\"}, \"Name\": \"scored.Recall\"}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 20,
+     "y": 180,
+     "z": 0,
+     "width": 610,
+     "height": 520,
+     "config": "{\"name\": \"p2g0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 180, \"z\": 0, \"width\": 610, \"height\": 520}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"scored.hour\"}], \"Y\": [{\"queryRef\": \"scored.Alerts\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"scored\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"hour\"}, \"Name\": \"scored.hour\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"Alerts\"}, \"Name\": \"scored.Alerts\"}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 650,
+     "y": 180,
+     "z": 0,
+     "width": 610,
+     "height": 520,
+     "config": "{\"name\": \"p2g1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 180, \"z\": 0, \"width\": 610, \"height\": 520}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"scored.hour\"}, {\"queryRef\": \"scored.TransactionAmt\"}, {\"queryRef\": \"scored.risk\"}, {\"queryRef\": \"scored.alert\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"scored\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"hour\"}, \"Name\": \"scored.hour\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"TransactionAmt\"}, \"Name\": \"scored.TransactionAmt\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"risk\"}, \"Name\": \"scored.risk\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"alert\"}, \"Name\": \"scored.alert\"}]}}}",
+     "filters": "[]"
+    }
+   ]
+  }
+ ]
+}
